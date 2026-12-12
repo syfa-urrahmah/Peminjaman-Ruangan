@@ -63,9 +63,9 @@ Relasi: satu kategori memiliki banyak ruangan; satu ruangan dan satu pengguna ma
 | Dosen | dosen@kampus.test | password |
 
 ## Anggota Kelompok
-| Nama | Bagian |
-|---|---|
-| Syfa Urrahmah | Setup, autentikasi, middleware, navbar, persetujuan, dashboard, seeder, dokumentasi |
-| (nama Anggota 2) | Master data ruangan dan kategori |
-| Dara | Peminjaman |
-| (nama Anggota 4) | Presentasi (PPT) |
+| No | Nama | NIM |
+|---|---|---|
+| 1 | Syfa Urrahmah | 240705111 |
+| 2 | Izzatul Jannah | 240705078 |
+| 3 | Darazatul Firza | 240705138 |
+| 4 | Fadliana Amelia | 240705112 |
