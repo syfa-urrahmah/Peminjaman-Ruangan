@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\KategoriRuanganController;
 use App\Http\Controllers\PeminjamanController;
+use App\Http\Controllers\PersetujuanController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RuanganController;
 use Illuminate\Support\Facades\Route;
@@ -36,5 +37,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::delete('kategori/{kategori}', [KategoriRuanganController::class, 'destroy'])->name('kategori.destroy');
 });
 Route::middleware('auth')->get('/katalog', [RuanganController::class, 'katalog'])->name('katalog');
+
+// === Persetujuan (Admin) ===
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
+    Route::get('persetujuan', [PersetujuanController::class, 'index'])->name('persetujuan.index');
+    Route::patch('persetujuan/{peminjaman}', [PersetujuanController::class, 'update'])->name('persetujuan.update');
+});
 
 require __DIR__.'/auth.php';
