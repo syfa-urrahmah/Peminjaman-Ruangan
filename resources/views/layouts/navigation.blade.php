@@ -15,6 +15,19 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    @if (Auth::user()->role === 'admin')
+                        <x-nav-link :href="route('ruangan.index')" :active="request()->routeIs('ruangan.*')">Ruangan</x-nav-link>
+                        <x-nav-link :href="route('kategori.index')" :active="request()->routeIs('kategori.*')">Kategori</x-nav-link>
+                        @if (Route::has('persetujuan.index'))
+                            <x-nav-link :href="route('persetujuan.index')" :active="request()->routeIs('persetujuan.*')">Persetujuan</x-nav-link>
+                        @endif
+                    @else
+                        <x-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">Katalog</x-nav-link>
+                        @if (Route::has('peminjaman.index'))
+                            <x-nav-link :href="route('peminjaman.index')" :active="request()->routeIs('peminjaman.*')">Riwayat</x-nav-link>
+                        @endif
+                    @endif
                 </div>
             </div>
 
@@ -70,6 +83,19 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+
+            @if (Auth::user()->role === 'admin')
+                <x-responsive-nav-link :href="route('ruangan.index')" :active="request()->routeIs('ruangan.*')">Ruangan</x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('kategori.index')" :active="request()->routeIs('kategori.*')">Kategori</x-responsive-nav-link>
+                @if (Route::has('persetujuan.index'))
+                    <x-responsive-nav-link :href="route('persetujuan.index')" :active="request()->routeIs('persetujuan.*')">Persetujuan</x-responsive-nav-link>
+                @endif
+            @else
+                <x-responsive-nav-link :href="route('katalog')" :active="request()->routeIs('katalog')">Katalog</x-responsive-nav-link>
+                @if (Route::has('peminjaman.index'))
+                    <x-responsive-nav-link :href="route('peminjaman.index')" :active="request()->routeIs('peminjaman.*')">Riwayat</x-responsive-nav-link>
+                @endif
+            @endif
         </div>
 
         <!-- Responsive Settings Options -->
