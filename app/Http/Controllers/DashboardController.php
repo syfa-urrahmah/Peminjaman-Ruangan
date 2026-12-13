@@ -13,19 +13,23 @@ class DashboardController extends Controller
 
         if ($user->role === 'admin') {
             $kartu = [
-                'Total Ruangan' => Ruangan::count(),
-                'Menunggu Persetujuan' => Peminjaman::where('status', 'diajukan')->count(),
-                'Peminjaman Disetujui' => Peminjaman::where('status', 'disetujui')->count(),
+                'Total ruangan' => Ruangan::count(),
+                'Menunggu persetujuan' => Peminjaman::where('status', 'diajukan')->count(),
+                'Peminjaman disetujui' => Peminjaman::where('status', 'disetujui')->count(),
             ];
+            $query = Peminjaman::with(['ruangan', 'user'])->latest();
         } else {
             $milik = Peminjaman::where('user_id', $user->id);
             $kartu = [
-                'Pengajuan Saya' => (clone $milik)->count(),
+                'Pengajuan saya' => (clone $milik)->count(),
                 'Menunggu' => (clone $milik)->where('status', 'diajukan')->count(),
                 'Disetujui' => (clone $milik)->where('status', 'disetujui')->count(),
             ];
+            $query = Peminjaman::with(['ruangan', 'user'])->where('user_id', $user->id)->latest();
         }
 
-        return view('dashboard', compact('kartu'));
+        $terbaru = $query->limit(5)->get();
+
+        return view('dashboard', compact('kartu', 'terbaru'));
     }
 }

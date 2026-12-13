@@ -1,3 +1,104 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== Tampilan Peminjaman Ruang ===== */
+:root {
+    --pine: #0F4C4F;
+    --pine-deep: #0A3638;
+    --mist: #EEF2F2;
+    --ink: #1C2B2D;
+    --slate: #5B6B6E;
+    --line: #DCE4E4;
+    --brass: #B8893B;
+}
+
+[x-cloak] { display: none !important; }
+
+body {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    color: var(--ink);
+    background: var(--mist);
+}
+
+.font-display { font-family: 'Fraunces', Georgia, 'Times New Roman', serif; }
+.muted { color: var(--slate); }
+
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* Navigasi */
+.topbar { background: #fff; border-bottom: 1px solid var(--line); }
+.wordmark { font-size: 1.25rem; font-weight: 600; color: var(--pine-deep); }
+.nav-link { padding: .55rem .9rem; font-size: .9rem; font-weight: 500; color: var(--slate); border-radius: 8px; }
+.nav-link:hover { color: var(--pine-deep); background: var(--mist); }
+.nav-link-active { color: var(--pine-deep); font-weight: 600; border-radius: 0; box-shadow: inset 0 -2px 0 var(--brass); background: transparent; }
+.nav-link-mobile { display: block; padding: .65rem .75rem; border-radius: 8px; font-weight: 500; color: var(--slate); }
+.nav-link-mobile.on { background: var(--mist); color: var(--pine-deep); font-weight: 600; }
+
+/* Judul halaman */
+.page-header { background: #fff; border-bottom: 1px solid var(--line); }
+.page-header h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--pine-deep);
+}
+
+/* Kartu */
+.card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--rail, var(--pine));
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+}
+.stat-num {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    line-height: 1;
+    margin-top: .5rem;
+}
+
+/* Tombol */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: .6rem 1.1rem; border-radius: 10px; border: 1px solid transparent;
+    font-size: .875rem; font-weight: 600; cursor: pointer;
+    transition: background-color .15s, border-color .15s;
+}
+.btn-primary { background: var(--pine); color: #fff; }
+.btn-primary:hover { background: var(--pine-deep); }
+.btn-ghost { background: #fff; color: var(--pine); border-color: var(--line); }
+.btn-ghost:hover { border-color: var(--pine); }
+.btn-success { background: #166534; color: #fff; }
+.btn-success:hover { background: #14532D; }
+.btn-danger { background: #fff; color: #991B1B; border-color: #FCA5A5; }
+.btn-danger:hover { background: #FEE2E2; }
+
+/* Badge status */
+.badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 600; }
+.badge-diajukan { background: #FEF3C7; color: #92400E; }
+.badge-disetujui { background: #DCFCE7; color: #166534; }
+.badge-ditolak { background: #FEE2E2; color: #991B1B; }
+.badge-dibatalkan, .badge-selesai { background: #E5E9E9; color: #3F4E50; }
+
+/* Chip dan filter */
+.chip { display: inline-block; padding: .2rem .6rem; border-radius: 999px; background: var(--mist); color: var(--slate); font-size: .75rem; }
+.filter {
+    padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--line);
+    background: #fff; color: var(--slate); font-size: .85rem; font-weight: 500; cursor: pointer;
+}
+.filter-on { background: var(--pine); border-color: var(--pine); color: #fff; }
+
+/* Tabel */
+.table-clean { width: 100%; font-size: .9rem; border-collapse: collapse; }
+.table-clean th { text-align: left; padding: .75rem 1.5rem; font-size: .8rem; font-weight: 600; color: var(--slate); border-bottom: 1px solid var(--line); }
+.table-clean td { padding: .9rem 1.5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table-clean tr:last-child td { border-bottom: 0; }
+
+/* Foto ruangan */
+.room-photo { height: 11rem; width: 100%; object-fit: cover; }
+.room-empty { height: 11rem; display: flex; align-items: center; justify-content: center; background: #E3EBEB; color: var(--slate); font-size: .85rem; }
